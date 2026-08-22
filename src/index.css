@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-storm-950 text-slate-200 font-display antialiased overflow-hidden;
+    font-feature-settings: 'ss01' on;
+  }
+  ::selection {
+    @apply bg-alert/30;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-base-500 rounded-full;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-storm-900/85 backdrop-blur-xl border border-white/[0.06] shadow-panel rounded-xl;
+  }
+  .glass-panel-alert {
+    @apply bg-alert-deep/20 backdrop-blur-xl border border-alert/50 shadow-alert rounded-xl;
+  }
+  .label-eyebrow {
+    @apply text-[10px] font-mono uppercase tracking-[0.18em] text-slate-500;
+  }
+  .btn-base {
+    @apply font-mono text-[11px] uppercase tracking-wider transition-all duration-150 select-none;
+  }
+}
+
+/* ---------- ambient / node animations ---------- */
+
+@keyframes pulse-node {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.flow-line {
+  animation: dash-flow 1.1s linear infinite;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- monsoon atmosphere ---------- */
+
+@keyframes lightning-flash {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  93% {
+    opacity: 0.9;
+  }
+  94% {
+    opacity: 0.15;
+  }
+  95% {
+    opacity: 0.7;
+  }
+  97% {
+    opacity: 0;
+  }
+}
+
+.lightning-layer {
+  animation: lightning-flash 7s ease-in-out infinite;
+}
+
+@keyframes cloud-drift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200px 60px;
+  }
+}
+
+.storm-clouds {
+  animation: cloud-drift 40s linear infinite;
+}
+
+@keyframes ripple-out {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.ripple {
+  animation: ripple-out 2.4s ease-out infinite;
+}
+
+/* ---------- danger / urgency ---------- */
+
+@keyframes siren-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.siren-dot {
+  animation: siren-pulse 1s ease-in-out infinite;
+}
+
+@keyframes alert-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-2px);
+  }
+  40% {
+    transform: translateX(2px);
+  }
+  60% {
+    transform: translateX(-1.5px);
+  }
+  80% {
+    transform: translateX(1.5px);
+  }
+}
+
+.alert-shake {
+  animation: alert-shake 0.4s ease-in-out;
+}
+
+@keyframes alert-border-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(255, 59, 59, 0.35), 0 0 18px -2px rgba(255, 59, 59, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(255, 59, 59, 0.75), 0 0 40px 2px rgba(255, 59, 59, 0.65);
+  }
+}
+
+.alert-pulse-border {
+  animation: alert-border-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes slide-down-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-down-in {
+  animation: slide-down-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes stripe-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 56px 0;
+  }
+}
+
+.stripe-scroll {
+  animation: stripe-scroll 1.4s linear infinite;
+}
+
+@keyframes value-flash {
+  0%,
+  100% {
+    color: inherit;
+  }
+  50% {
+    color: #ff5c5c;
+  }
+}
+
+.value-flash {
+  animation: value-flash 0.6s ease-in-out 2;
+}
